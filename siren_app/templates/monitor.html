@@ -106,7 +106,7 @@
         <div class="stack-sm">
           <button type="button" class="btn btn-sm btn-block" data-drawer="drawerManual">Vital manual <kbd>M</kbd></button>
           <button type="button" class="btn btn-sm btn-block" data-drawer="drawerNote">Catat tindakan <kbd>T</kbd></button>
-          <button type="button" class="btn btn-sm btn-block" data-drawer="drawerIdentity">Identitas &amp; kriteria START <kbd>I</kbd></button>
+          <button type="button" class="btn btn-sm btn-block" data-drawer="drawerIdentity">Identitas, START &amp; komorbid <kbd>I</kbd></button>
         </div>
       </div>
       <p class="panel-foot">Perubahan bisa diurungkan · <kbd>?</kbd> pintasan</p>
@@ -176,7 +176,7 @@
 </aside>
 
 <aside class="drawer" id="drawerIdentity" aria-hidden="true" aria-labelledby="identityTitle" role="dialog">
-  <div class="drawer-head"><h2 id="identityTitle">Identitas &amp; kriteria START</h2><button type="button" class="btn btn-ghost btn-sm" data-close-drawer>Tutup <kbd>Esc</kbd></button></div>
+  <div class="drawer-head"><h2 id="identityTitle">Identitas, START &amp; komorbid</h2><button type="button" class="btn btn-ghost btn-sm" data-close-drawer>Tutup <kbd>Esc</kbd></button></div>
   <form id="identityForm" class="drawer-body stack" novalidate>
     <div class="field">
       <span class="label">Kriteria START</span>
@@ -188,6 +188,11 @@
       </div>
       <span class="field-hint">Perubahan kriteria langsung memengaruhi kategori.</span>
     </div>
+    <div class="field">
+      <span class="label">Komorbid</span>
+      <div class="chips"><label class="chip"><input type="checkbox" name="comorbid" />Ada komorbid</label></div>
+      <span class="field-hint">Bisa diperbaiki kapan saja. Komorbid menaikkan kategori HIJAU ke KUNING dan tercatat di riwayat.</span>
+    </div>
     <label class="field"><span>Nama</span><input name="name" maxlength="150" autocomplete="off" placeholder="Kosongkan bila belum diketahui" /><span class="field-error"></span></label>
     <div class="field-row">
       <label class="field"><span>Usia</span><span class="with-unit"><input name="age" type="number" min="0" max="120" data-unit="tahun" /><span class="unit">tahun</span></span><span class="field-error"></span></label>
@@ -198,7 +203,6 @@
     </div>
     <label class="field"><span>Keluhan atau mekanisme cedera</span><textarea name="complaint" rows="2" maxlength="500"></textarea><span class="field-error"></span></label>
     <label class="field"><span>RS tujuan</span><input name="destination" maxlength="160" autocomplete="off" /><span class="field-error"></span></label>
-    <label class="chip"><input type="checkbox" name="comorbid" />Ada komorbid</label>
     <div class="form-alert" role="alert"></div>
   </form>
   <div class="drawer-foot">
@@ -712,7 +716,7 @@
     shortcut('B', 'Isi TD manset', () => cuffForm.elements.systolic.focus());
     shortcut('M', 'Vital manual', () => S.openDrawer('drawerManual'));
     shortcut('T', 'Catat tindakan', () => S.openDrawer('drawerNote'));
-    shortcut('I', 'Identitas & kriteria START', () => S.openDrawer('drawerIdentity'));
+    shortcut('I', 'Identitas, START & komorbid', () => S.openDrawer('drawerIdentity'));
     shortcut('L', 'Cetak label', printLabel);
     shortcut('S', 'Serah terima (atau daftar yang belum lengkap)', goHandover);
     shortcut('Ctrl+Enter', 'Simpan panel yang terbuka', () => {
